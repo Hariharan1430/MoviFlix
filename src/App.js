@@ -1,24 +1,38 @@
-import logo from './logo.svg';
-import './App.css';
+import { createBrowserRouter, RouterProvider } from 'react-router-dom';
+import LoginScreen from './Components/loginScreen';
+import BrowsePage from './Components/Browse';
+import appstore from './utilis/appstore';
+import { Provider } from 'react-redux';
+import RootLayout from './Components/RootLayout';
+
+const approuter = createBrowserRouter([
+  {
+    path: "/",
+    element: <RootLayout />,
+    children: [
+      {
+        path: "/",
+        element: <LoginScreen />,
+      },
+      {
+        path: "/browse",
+        element: <BrowsePage />,
+      },
+    ],
+  },
+]);
 
 function App() {
+
+ 
+ 
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
+
+    <>
+    <Provider store={appstore}>
+    <RouterProvider router={approuter}/>
+    </Provider>
+    </>
   );
 }
 

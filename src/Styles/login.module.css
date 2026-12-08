@@ -1,0 +1,142 @@
+.maincontainer {
+    position: relative;
+    width: 100%;
+    height: 100vh;
+    overflow: hidden;
+}
+
+/* Background */
+
+.bannerimage {
+    width: 100%;
+    height: 100vh;
+    object-fit: cover;
+}
+
+/* Dark Overlay */
+
+.blurbox {
+    position: absolute;
+    inset: 0;
+    background: rgba(0,0,0,0.55);
+}
+
+/* Logo */
+
+.logobox {
+    position: absolute;
+    top: 25px;
+    left: 50px;
+    z-index: 5;
+}
+
+.logobox img{
+    width:170px;
+}
+
+/* Center Form */
+
+.formcontainer{
+    position:absolute;
+    inset:0;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    z-index:5;
+}
+
+/* Card */
+
+.formbox{
+    width:380px;
+    background:rgba(0,0,0,0.75);
+
+    padding:45px;
+
+    border-radius:12px;
+
+    backdrop-filter:blur(8px);
+
+    box-shadow:0 10px 40px rgba(0,0,0,.5);
+}
+
+/* Heading */
+
+.heading{
+    color:white;
+    margin-bottom:30px;
+    font-size:32px;
+}
+
+/* Form */
+
+.loginform{
+    display:flex;
+    flex-direction:column;
+    gap:18px;
+}
+
+/* Inputs */
+
+.inputfield{
+    padding:15px;
+    border:none;
+    outline:none;
+
+    border-radius:6px;
+
+    background:#333;
+
+    color:white;
+
+    font-size:16px;
+}
+
+.inputfield::placeholder{
+    color:#bdbdbd;
+}
+
+/* Button */
+
+.loginbutton{
+    padding:15px;
+
+    border:none;
+
+    border-radius:6px;
+
+    background:#e50914;
+
+    color:white;
+
+    font-size:17px;
+
+    font-weight:bold;
+
+    cursor:pointer;
+
+    transition:.3s;
+}
+
+.loginbutton:hover{
+    background:#c11119;
+}
+.errormessage{
+    color: #e50914;
+    font-size: 1rem;
+    
+}
+/* Signup */
+
+.signuptext{
+    color:#bdbdbd;
+    margin-top:20px;
+}
+
+.signuptext span{
+    color:white;
+    cursor:pointer;
+    font-weight:600;
+}

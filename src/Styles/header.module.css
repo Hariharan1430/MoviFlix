@@ -1,0 +1,38 @@
+.header_box{
+    background-color: snow;
+    display: flex;
+    flex-direction: row;
+    justify-content: space-around;
+    width: 100%;
+    align-items: center;
+    height: 10vh;
+}
+
+.logo_image{
+    height: 120px;
+    width: 120px;
+}
+
+.navlinks{
+    display: flex;
+    flex-direction: row;
+    list-style: none;
+    gap: 20%;
+    font-size: 2rem;
+    cursor: pointer;
+}
+
+.profilebox{
+    display: flex;
+    flex-direction: row;
+    gap: 20%;
+        font-size: 2rem;
+
+}
+
+.signoutbutton{
+    border-radius: 10px;
+    padding: 10px;
+    cursor: pointer;
+    background-color: thistle;
+}
