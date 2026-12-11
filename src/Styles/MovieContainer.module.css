@@ -1,0 +1,27 @@
+.movieSection {
+    margin-top: 30px;
+    padding-left: 50px;
+}
+
+.title {
+    color: white;
+    font-size: 26px;
+    font-weight: bold;
+    margin-bottom: 15px;
+}
+
+.movieRow {
+    display: flex;
+    overflow-x: auto;
+    gap: 12px;
+    scroll-behavior: smooth;
+    padding-bottom: 15px;
+}
+
+.movieRow::-webkit-scrollbar {
+    display: none;
+}
+
+.movieRow {
+    scrollbar-width: none;
+}

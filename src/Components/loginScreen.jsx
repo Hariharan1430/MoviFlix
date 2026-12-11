@@ -104,7 +104,7 @@ const validationforSignup = (event) => {
       });
     })
     .then(() => {
-      console.log("Profile Updated");
+   
 
       // Auth.jsx will update Redux
       // Auth.jsx will navigate to /browse

@@ -1,0 +1,16 @@
+.card {
+    flex-shrink: 0;
+    transition: transform 0.3s ease;
+    cursor: pointer;
+}
+
+.card:hover {
+    transform: scale(1.12);
+    z-index: 10;
+}
+
+.poster {
+    width: 180px;
+    border-radius: 8px;
+    object-fit: cover;
+}

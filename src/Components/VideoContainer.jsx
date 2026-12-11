@@ -13,7 +13,6 @@ const VideoContainer = ({ movieid, movietitle, overview }) => {
   trilerdata.results.find((video) => video.type === "Trailer") ||
   trilerdata.results.find((video) => video.type === "Teaser");
   const keyvalue = mytrailer.key;
-  console.log(keyvalue);
 
   return (
     <div className={styles.videoContainer}>

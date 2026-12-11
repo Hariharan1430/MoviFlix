@@ -29,10 +29,15 @@
     color:white;
 }
 .browsepage {
-    background-color: black;
+    background: #141414;
     min-height: 100vh;
-    color: white;
     overflow-x: hidden;
+}
+
+.movieLists {
+    position: relative;
+    margin-top: -170px;
+    z-index: 20;
 }
 .mainContainer{
     width:100%;
