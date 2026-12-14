@@ -7,7 +7,7 @@ const MainCointainer = () => {
   const moviedata=useSelector((value)=>value.movieslice.addmovies)
   if (!moviedata) return;
 
-  const movieone=moviedata[1]
+  const movieone=moviedata[7]
   const {id,title,overview}=movieone
   
   return (

@@ -1,46 +1,83 @@
-import React from 'react'
-import { logo_image } from '../Constants'
-import styles from "../Styles/header.module.css"
-import {  signOut } from "firebase/auth";
-import { useSelector } from 'react-redux';
-import { auth } from '../utilis/firebase';
+import React from "react";
+import { logo_image } from "../Constants";
+import styles from "../Styles/header.module.css";
+import { signOut } from "firebase/auth";
+import { useDispatch, useSelector } from "react-redux";
+import { auth } from "../utilis/firebase";
+import { gptSearch, setlanguege } from "../utilis/gptSlice";
+import { selectValue } from "../utilis/languageContants";
 
 const Header = () => {
+  const username = useSelector((store) => store.user);
+  const dispatch = useDispatch();
 
-  const username=useSelector((store)=>store.user)
+  const selectValueforButton = useSelector(
+    (store) => store.gpt.showGptSearch
+  );
+
+  const languageValue = useSelector(
+    (store) => store.gpt.languageValue
+  );
 
   const signOutUser = () => {
     signOut(auth)
-      .then(() => {
-        console.log("User Signed Out");
-      })
-      .catch((error) => {
-        console.log(error);
-      });
+      .then(() => console.log("Signed Out"))
+      .catch(console.log);
+  };
+
+  const gptSeach = () => {
+    dispatch(setlanguege("English"));
+    dispatch(gptSearch());
+  };
+
+  const textGetter = (e) => {
+    dispatch(setlanguege(e.target.value));
   };
 
   return (
-    <div className={styles.header_box}>
-       <div>
-        <img src={logo_image} className={styles.logo_image}/>
+    <header className={styles.header}>
+      <div className={styles.left}>
+        <img src={logo_image} className={styles.logo} alt="logo" />
+      </div>
 
-       </div>
-       <div >
-        <ul className={styles.navlinks}>
-            <li>favirouts</li>
-            <li>Search</li>
-            <li>card</li>
+      <div className={styles.right}>
+        {!selectValueforButton && (
+          <select
+            value={languageValue}
+            onChange={textGetter}
+            className={styles.select}
+          >
+            {selectValue.map((value) => (
+              <option
+                key={value.inilizer}
+                value={value.inilizer}
+              >
+                {value.text}
+              </option>
+            ))}
+          </select>
+        )}
 
-        </ul>
-       
-       </div>
-       <div className={styles.profilebox}>
-        <p style={{fontWeight:"900"}}>{username?.displayName || "name of the user"}</p>
-       <button className={styles.signoutbutton} onClick={signOutUser}>Signout</button>
-       </div>
+        <button
+          className={styles.primaryBtn}
+          onClick={gptSeach}
+        >
+          GPT Search
+        </button>
 
-    </div>
-  )
-}
+        <button
+          className={styles.secondaryBtn}
+          onClick={signOutUser}
+        >
+          Sign Out
+        </button>
 
-export default Header
+        <span className={styles.username}>
+          {username?.displayName || "User"}
+        </span>
+      </div>
+    </header>
+  );
+};
+
+export default Header;

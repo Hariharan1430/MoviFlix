@@ -1,3 +1,24 @@
+.header{
+  position:fixed;
+    height:80px;
+
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    
+    width:100%;
+    padding:0 50px;
+
+    background:linear-gradient(
+        to bottom,
+        rgba(0,0,0,.85),
+        transparent
+    );
+
+    z-index:999;
+
+    color:white;
+}
 .header_box{
 
     position:fixed;
@@ -12,7 +33,7 @@
 
     display:flex;
 
-    justify-content:space-between;
+    justify-content:space-evenly;
 
     align-items:center;
 
@@ -33,41 +54,80 @@
     min-height: 100vh;
     overflow-x: hidden;
 }
+.logo{
 
-.movieLists {
-    position: relative;
-    margin-top: -170px;
-    z-index: 20;
-}
-.mainContainer{
-    width:100%;
-    position:relative;
-}
-.logo_image{
-    height: 120px;
-    width: 120px;
+    width:160px;
 }
 
-.navlinks{
-    display: flex;
-    flex-direction: row;
-    list-style: none;
-    gap: 20%;
-    font-size: 2rem;
-    cursor: pointer;
+.right{
+
+    display:flex;
+    align-items:center;
+    gap:15px;
 }
 
-.profilebox{
-    display: flex;
-    flex-direction: row;
-    gap: 20%;
-        font-size: 2rem;
+.select{
 
+    padding:10px 15px;
+
+    border:1px solid #dcdcdc;
+
+    border-radius:8px;
+
+    background:white;
+
+    font-size:15px;
+
+    outline:none;
 }
 
-.signoutbutton{
-    border-radius: 10px;
-    padding: 10px;
-    cursor: pointer;
-    background-color: thistle;
+.primaryBtn{
+
+    padding:10px 20px;
+
+    border:none;
+
+    background:#5b8def;
+
+    color:white;
+
+    border-radius:8px;
+
+    cursor:pointer;
+
+    font-size:15px;
+
+    transition:.3s;
+}
+
+.primaryBtn:hover{
+
+    background:#4478dd;
+}
+
+.secondaryBtn{
+
+    padding:10px 20px;
+
+    border:1px solid #d0d0d0;
+
+    background:white;
+
+    border-radius:8px;
+
+    cursor:pointer;
+
+    transition:.3s;
+}
+
+.secondaryBtn:hover{
+
+    background:#f2f2f2;
+}
+
+.username{
+
+    font-weight:600;
+     font-size: 20px;
+    color: red;
 }

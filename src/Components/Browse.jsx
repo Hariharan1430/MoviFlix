@@ -6,6 +6,8 @@ import SecondaryContainer from "./SecondaryCointainer";
 import usePopular from "../CustomHooks/usePopular";
 import useTopRated from "../CustomHooks/useTopRated";
 import useUpComming from "../CustomHooks/useUpComming";
+import GptSearch from "./GptSearch";
+import { useSelector } from "react-redux";
 
 const Browsepage=()=>{
 
@@ -13,16 +15,18 @@ const Browsepage=()=>{
       usePopular();
       useTopRated();
       useUpComming();
-      
+      const gptValue=useSelector((store)=>store.gpt.showGptSearch)
       
 
     return(
          <div className={styles.browsepage}>
        <Header />
-       <MainCointainer />
+      {!gptValue ?<GptSearch />:<><MainCointainer />
       <div className={styles.movieLists}>
         <SecondaryContainer />
+       
     </div>
+    </>}
         </div>
 
     )
